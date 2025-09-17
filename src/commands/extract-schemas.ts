@@ -56,7 +56,7 @@ async function extractTableSchema(table: TableInfo, mode: string, outputDir: str
         }
 
         if (verbose) {
-          console.log(`✅ Extracted ${table.name} (${mode}) → ${outputPath}`);
+          console.log(`✅ Extracted ${table.name} (${mode}) -> ${outputPath}`);
         }
 
         resolve(true);
@@ -90,7 +90,7 @@ export async function extractSchemas(config: CLIConfig): Promise<void> {
 
     console.log(`📊 Found ${tables.length} tables:`);
     tables.forEach((table, index) => {
-      console.log(`  ${index + 1}. ${table.name} → ${table.tableName}`);
+      console.log(`  ${index + 1}. ${table.name} -> ${table.tableName}`);
     });
 
     // Create output directory
