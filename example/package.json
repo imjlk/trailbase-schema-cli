@@ -1,0 +1,20 @@
+{
+  "name": "trailbase-test",
+  "module": "src/index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "schemas:extract": "trailbase-schema-cli extract-schemas",
+    "schemas:types": "trailbase-schema-cli generate-types",
+    "schemas:build": "trailbase-schema-cli build",
+    "schemas:clean": "rm -rf schemas/ src/types/index.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "trailbase-schema-cli": "^1.0.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {}
+}

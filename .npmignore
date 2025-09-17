@@ -1,0 +1,32 @@
+# Source files
+src/
+tsconfig.json
+bun.lockb
+
+# Development files
+*.log
+.DS_Store
+.env*
+
+# Build artifacts (keep only dist/)
+node_modules/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Test files
+**/*.test.ts
+**/*.spec.ts
+test/
+tests/
+
+# Documentation source
+docs/
+
+# Git
+.git/
+.gitignore
+.gitattributes

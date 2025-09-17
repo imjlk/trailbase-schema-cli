@@ -1,12 +1,68 @@
 {
-  "name": "trailbase-test",
-  "module": "src/index.ts",
+  "name": "trailbase-schema-cli",
+  "version": "1.0.0",
+  "description": "CLI tool for generating JSON schemas and TypeScript types from TrailBase projects",
   "type": "module",
-  "private": true,
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "bin": {
+    "trailbase-schema-cli": "dist/index.js"
+  },
+  "files": [
+    "dist/**/*",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && bun build:cli && bun build:types",
+    "build:cli": "bun build src/index.ts --outdir dist --target node --format esm --external quicktype-core",
+    "build:types": "bun x tsc --emitDeclarationOnly --declaration --outDir dist",
+    "dev": "bun --watch src/index.ts",
+    "prepublishOnly": "bun run build",
+    "test": "bun test",
+    "lint": "bun x eslint src/**/*.ts",
+    "clean": "rm -rf dist node_modules"
+  },
+  "keywords": [
+    "trailbase",
+    "schema",
+    "typescript",
+    "quicktype",
+    "cli",
+    "codegen",
+    "json-schema"
+  ],
+  "author": "TrailBase Contributors <imjlk@users.noreply.github.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/trailbase-schema-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/trailbase-schema-cli/issues"
+  },
+  "homepage": "https://github.com/your-org/trailbase-schema-cli#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "quicktype-core": "^23.2.6"
+  },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@types/node": "^24.4.0",
+    "typescript": "^5.0.0"
   },
   "peerDependencies": {
     "typescript": "^5"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

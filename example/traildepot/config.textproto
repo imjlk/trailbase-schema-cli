@@ -1,0 +1,40 @@
+# Auto-generated config.Config textproto
+email {}
+server {
+  application_name: "TrailBase"
+  logs_retention_sec: 604800
+}
+auth {
+  auth_token_ttl_sec: 3600
+  refresh_token_ttl_sec: 2592000
+}
+jobs {}
+record_apis: [
+  {
+    name: "profiles"
+    table_name: "profiles"
+    conflict_resolution: REPLACE
+    acl_authenticated: [CREATE]
+    create_access_rule: "_REQ_.user = _USER_.id"
+  },
+  {
+    name: "profiles_view"
+    table_name: "profiles_view"
+    acl_authenticated: [READ]
+    read_access_rule: "_ROW_.user = _USER_.id"
+  },
+  {
+    name: "articles"
+    table_name: "articles"
+    autofill_missing_user_id_columns: true
+    acl_authenticated: [CREATE, READ, UPDATE, DELETE]
+    create_access_rule: "(_REQ_.author IS NULL OR _REQ_.author = _USER_.id) AND EXISTS(SELECT * FROM editors WHERE user = _USER_.id)"
+    update_access_rule: "_ROW_.author = _USER_.id AND EXISTS(SELECT * FROM editors WHERE user = _USER_.id)"
+    delete_access_rule: "_ROW_.author = _USER_.id AND EXISTS(SELECT * FROM editors WHERE user = _USER_.id)"
+  },
+  {
+    name: "articles_view"
+    table_name: "articles_view"
+    acl_world: [READ]
+  }
+]
